@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            font-size: 16px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Rock Paper Scissors</h1>
+        <p>Click the button below to start the game!</p>
+        <p>The game will prompt you 3 times for your choice.</p>
+        <p>Check the console (F12) to see the results.</p>
+        
+        <button onclick="playGame()">Start Game</button>
+        
+        <p style="margin-top: 20px; font-size: 14px; color: #999;">
+            The game will start automatically when you load this page!
+        </p>
+    </div>
+
+    <script>
+        // Global score variables
+        let humanScore = 0;
+        let computerScore = 0;
+
+        // Function to get computer's choice
+        function getComputerChoice() {
+            const randomNumber = Math.floor(Math.random() * 3) + 1;
+            
+            if (randomNumber === 1) {
+                return "rock";
+            } else if (randomNumber === 2) {
+                return "paper";
+            } else {
+                return "scissors";
+            }
+        }
+
+        // Function to get human's choice
+        function getHumanChoice() {
+            const userInput = prompt("Enter your choice: rock, paper, or scissors");
+            
+            if (userInput === null) {
+                return null;
+            }
+            
+            return userInput.toLowerCase();
+        }
+
+        // Function to play a single round
+        function playRound(humanChoice, computerChoice) {
+            // Make humanChoice case-insensitive
+            humanChoice = humanChoice.toLowerCase();
+            
+            // Check for tie
+            if (humanChoice === computerChoice) {
+                console.log("It's a tie!");
+                return "It's a tie!";
+            }
+            
+            // Check if human wins
+            if (
+                (humanChoice === "rock" && computerChoice === "scissors") ||
+                (humanChoice === "paper" && computerChoice === "rock") ||
+                (humanChoice === "scissors" && computerChoice === "paper")
+            ) {
+                humanScore++;
+                const message = `You win! ${humanChoice} beats ${computerChoice}`;
+                console.log(message);
+                return message;
+            } else {
+                // Computer wins
+                computerScore++;
+                const message = `You lose! ${computerChoice} beats ${humanChoice}`;
+                console.log(message);
+                return message;
+            }
+        }
+
+        // Function to play the entire game (3 rounds)
+        function playGame() {
+            // Reset scores at the start of the game
+            humanScore = 0;
+            computerScore = 0;
+            
+            console.log("Welcome to Rock Paper Scissors!");
+            console.log("Let's play 3 rounds!\n");
+            
+            // Play 3 rounds
+            for (let i = 1; i <= 3; i++) {
+                console.log(`--- Round ${i} ---`);
+                
+                const humanSelection = getHumanChoice();
+                
+                // Check if user cancelled the prompt
+                if (humanSelection === null) {
+                    console.log("Game cancelled.");
+                    return;
+                }
+                
+                // Validate input
+                if (!["rock", "paper", "scissors"].includes(humanSelection)) {
+                    console.log("Invalid choice! Please enter rock, paper, or scissors.");
+                    i--; // Don't count this as a round
+                    continue;
+                }
+                
+                const computerSelection = getComputerChoice();
+                
+                console.log(`You chose: ${humanSelection}`);
+                console.log(`Computer chose: ${computerSelection}`);
+                
+                playRound(humanSelection, computerSelection);
+                
+                console.log(`Current Score - You: ${humanScore} | Computer: ${computerScore}\n`);
+            }
+            
+            // Declare the winner
+            console.log("=".repeat(40));
+            console.log("GAME OVER!");
+            console.log(`Final Score - You: ${humanScore} | Computer: ${computerScore}`);
+            
+            if (humanScore > computerScore) {
+                console.log("You win the game!");
+                alert("You win the game!");
+                return "You win the game!";
+            } else if (computerScore > humanScore) {
+                console.log("You lose the game!");
+                alert("You lose the game!");
+                return "You lose the game!";
+            } else {
+                console.log("The game is a tie!");
+                alert("The game is a tie!");
+                return "The game is a tie!";
+            }
+        }
+
+        // Automatically start the game when page loads
+        window.onload = function() {
+            playGame();
+        };
+    </script>
+</body>
+</html>
